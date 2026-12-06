@@ -1,47 +1,52 @@
 vim.pack.add({
 	{ src = "https://github.com/sschleemilch/slimline.nvim" },
-	{ src = "https://github.com/navarasu/onedark.nvim" },
+	{ src = "https://github.com/vague-theme/vague.nvim" },
+	{ src = "https://github.com/oskarnurm/koda.nvim" },
 })
 
-require("onedark").setup({
-	style = "deep",
+require("koda").setup({
 	transparent = true,
-	term_colors = true,
-	ending_tildes = false,
-	cmp_itemkind_reverse = false,
-
-	code_style = {
-		comments = "italic",
-		keywords = "none",
-		functions = "none",
-		strings = "none",
-		variables = "none",
+	auto = true,
+	cache = true,
+	styles = {
+		functions = { bold = true },
+		keywords = {},
+		comments = { italic = true },
+		strings = {},
+		constants = {},
 	},
 
-	diagnostics = {
-		darker = false,
-		undercurl = true,
-		background = false,
-	},
-	highlights = {
-		StatusLine = { bg = "NONE" },
-		StatusLineNC = { bg = "NONE" },
+	colors = {
+		bg = "#101010",
+		fg = "#b0b0b0",
+		dim = "#000000",
+		line = "#272727",
+		keyword = "#777777",
+		comment = "#50585d",
+		border = "#ffffff",
+		emphasis = "#ffffff",
+		func = "#ffffff",
+		string = "#ffffff",
+		char = "#ffffff",
+		const = "#d9ba73",
+		highlight = "#458ee6",
+		info = "#2f9bff",
+		success = "#2fd45a",
+		warning = "#ffb020",
+		danger = "#ff3b3b",
 	},
 })
 
-vim.cmd("colorscheme onedark")
-vim.api.nvim_set_hl(0, "BlinkCmpDoc", { bg = "#000000" })
-vim.api.nvim_set_hl(0, "BlinkCmpDocBorder", { bg = "#000000" })
-vim.api.nvim_set_hl(0, "BlinkCmpDocSeparator", { bg = "#000000" })
-vim.api.nvim_set_hl(0, "BlinkCmpMenu", { bg = "#000000" })
-vim.api.nvim_set_hl(0, "BlinkCmpMenuBorder", { bg = "#000000" })
-vim.api.nvim_set_hl(0, "NormalFloat", { bg = "#000000" })
-vim.api.nvim_set_hl(0, "FloatBorder", { bg = "#000000" })
+require("vague").setup({
+	transparent = true,
+})
+
+vim.cmd("colorscheme koda")
 
 require("slimline").setup({
 	style = "fg",
 	components = {
-		left = { "mode", "path" },
+		left = { "mode", "path", "git" },
 		center = {},
 	},
 })

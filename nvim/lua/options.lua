@@ -73,3 +73,4 @@ opt.hlsearch = true
 opt.mouse = "a"
 
 vim.g.editorconfig = true
+vim.o.exrc = true
