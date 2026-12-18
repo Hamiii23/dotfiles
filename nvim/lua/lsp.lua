@@ -37,6 +37,11 @@ vim.diagnostic.config({
 		header = "",
 		prefix = "",
 	},
+	jump = {
+		on_jump = function(_, bufnr)
+			vim.diagnostic.open_float({ bufnr = bufnr, scope = "cursor", focus = false })
+		end,
+	},
 })
 
 vim.api.nvim_create_autocmd("LspAttach", {

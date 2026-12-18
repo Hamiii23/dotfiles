@@ -16,11 +16,11 @@ map("n", "<C-u>", "<C-u>zz", { desc = "move up in buffer with cursor centered" }
 map("v", "<", "<gv")
 map("v", ">", ">gv")
 
--- Search
-map("n", "<Esc>", "<cmd>nohl<CR>", { desc = "Clear search highlight" })
-
--- Unmap Q
-map("n", "Q", "<nop>")
+local mc_ns = vim.api.nvim_create_namespace("nvim.multicursor")
+map("n", "<Esc>", function()
+	vim.cmd("nohlsearch")
+	vim.api.nvim_buf_clear_namespace(0, mc_ns, 0, -1)
+end, { desc = "Clear search highlight and multicursors" })
 
 -- Chmod
 map("n", "<leader>x", "<cmd>!chmod +x %<CR>", { silent = true, desc = "Make file executable" })
@@ -54,10 +54,10 @@ map("n", "<leader>qf", vim.diagnostic.open_float, { desc = "Open diagnostic floa
 map("n", "<leader>ql", vim.diagnostic.setloclist, { desc = "Diagnostics to loclist" })
 
 map("n", "[d", function()
-	vim.diagnostic.jump({ count = -1, float = true })
+	vim.diagnostic.jump({ count = -1 })
 end, { desc = "Previous diagnostic" })
 map("n", "]d", function()
-	vim.diagnostic.jump({ count = 1, float = true })
+	vim.diagnostic.jump({ count = 1 })
 end, { desc = "Next diagnostic" })
 
 -- Quickfix
@@ -77,8 +77,4 @@ end, { desc = "Update plugins" })
 vim.cmd("packadd nvim.undotree")
 vim.keymap.set("n", "<leader>u", require("undotree").open)
 
-vim.keymap.set("n", "<leader><leader>", function()
-	local session = vim.fn.stdpath("state") .. "/restart_session.vim"
-	vim.cmd("mksession! " .. vim.fn.fnameescape(session))
-	vim.cmd("restart source " .. vim.fn.fnameescape(session))
-end, { desc = "Restart Neovim" })
+map("n", "<leader><leader>", "<cmd>restart<CR>", { desc = "Restart Neovim" })
